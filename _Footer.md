@@ -1,0 +1,1 @@
+[Download ShaCore](https://github.com/brandonlea/ShaCore/releases/latest) · [Warps](https://github.com/brandonlea/WarpModule/releases/latest) · [Homes](https://github.com/brandonlea/HomeModule/releases/latest) · [Report a bug](https://github.com/brandonlea/ShaCore/issues)

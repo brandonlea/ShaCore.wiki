@@ -1,0 +1,48 @@
+# Changelog
+
+What changed in each version of ShaCore and its modules. The newest versions are at the top.
+
+## ShaCore
+
+### 1.0.0
+
+The first release.
+
+- **Menu editor:** build menus in game by dragging items in, and set actions and permissions by shift-clicking
+- **Menu types:** chest, hopper, furnace, brewing, anvil text input and more
+- **Menu actions:** close, run commands, open menus, send messages, give and take money, and confirm screens
+- **Menu items:** several actions, different actions for each click type, permissions, locked items and cooldowns
+- **Requirements:** check permissions and money, and charge players
+- **Item editor:** change names, lore, enchantments, amount, glow and unbreakable, in a menu or with commands
+- **Economy:** Vault support
+- **Placeholders:** built-in placeholders and PlaceholderAPI support
+- **Player data:** a file for every player, with first and last join times
+- **Modules:** load features from `plugins/ShaCore/modules/`, with a version check
+- **For developers:** commands, configs, menus, paginated menus, player data and scheduling for modules
+
+## Warps
+
+### 1.0.1
+
+- **Fixed:** only operators could use `/warp` and `/warps`. Every player can now use them by default.
+
+### 1.0.0
+
+The first release.
+
+- `/warp`, `/warps`, `/setwarp`, `/delwarp` and `/setwarpicon`
+- A warp menu with pages and custom icons
+- Optional permissions for each warp
+- A teleport countdown that cancels on moving or taking damage
+
+## Homes
+
+### 1.0.0
+
+The first release.
+
+- `/home`, `/homes`, `/sethome`, `/delhome` and `/sethomeicon`
+- A homes menu with a confirm screen for deleting
+- Home limits for each rank
+- A teleport countdown that cancels on moving or taking damage
+- Worlds where homes can't be set
