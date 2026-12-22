@@ -174,22 +174,47 @@ public final class KitsConfig extends Config {
 
 ### Adding new settings in updates
 
-When you add a setting in a new version, servers that already have a `config.yml` won't get it. Give `getConfig()` a default in your code, as above, or load your jar's `config.yml` as defaults in `setDefaults()`. ShaCore then adds any missing setting to the server's file:
+When you add a setting in a new version, servers that already have a `config.yml` won't get it. Turn on jar defaults, and ShaCore adds any missing setting to the server's file, without touching settings they've changed:
 
 ```java
 @Override
-protected void setDefaults() {
-    try (InputStream in = module.getResource("config.yml")) {
-        if (in != null) {
-            getConfig().setDefaults(YamlConfiguration.loadConfiguration(new InputStreamReader(in, StandardCharsets.UTF_8)));
-        }
-    } catch (IOException e) {
-        getLogger().warning("Could not read the default config.yml");
-    }
+protected boolean useDefaultsFromJar() {
+    return true;
 }
 ```
 
-For this, keep the module in a field: `this.module = module;` in the constructor. The Warps and Homes modules both do this.
+> **Only for settings files.** Leave this off for data files, such as a `kits.yml` of saved kits. Otherwise anything you ship as an example comes back every time someone deletes it.
+
+This needs ShaCore 1.2.0, so set `core-version: 1.2.0` in your `module.yml`. On older versions, give `getConfig()` a default in your code instead, as in the example above.
+
+### Messages
+
+`MessageFile` reads messages from your config, fills in `{placeholders}` and adds the prefix, so you don't need to write that yourself:
+
+```yaml
+menu:
+  title: "&8Kits"
+messages:
+  prefix: "&8[&aKits&8] "
+  claimed: "&aYou claimed &f{kit}&a!"
+```
+
+```java
+MessageFile messages = new MessageFile(settings);
+
+messages.send(player, "claimed", "kit", kit.name());
+String title = messages.text("menu.title");
+```
+
+| Method | Does |
+|---|---|
+| `send(sender, key, ...)` | Sends `messages.<key>` with `messages.prefix` in front |
+| `message(key, ...)` | Gives `messages.<key>` without the prefix |
+| `text(path, ...)` | Gives any text in the file, such as `menu.title` |
+| `lines(path, ...)` | Gives a list, such as lore |
+| `MessageFile.fill(text, ...)` | Fills in `{placeholders}` in any text |
+
+The values after the key come in pairs: `"kit", "Warrior", "time", "5m"` fills in `{kit}` and `{time}`. For messages at the top of the file instead of under `messages:`, use `new MessageFile(config, "")`. This also needs ShaCore 1.2.0.
 
 You can have more than one config, such as `config.yml` for settings and `kits.yml` for data.
 
@@ -266,6 +291,7 @@ The template has a `local` profile for this: `mvn package -Plocal`.
 
 - [Commands in Code](Commands-in-Code)
 - [Menus in Code](Menus-in-Code)
+- [Events](Events)
 - [Player Data](Player-Data)
 - [Utilities](Utilities)
 

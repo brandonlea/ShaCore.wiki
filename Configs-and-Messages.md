@@ -1,6 +1,29 @@
 # Configs and Messages
 
+## config.yml
+
+ShaCore's settings are in `plugins/ShaCore/config.yml`. Changes need a server restart.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `player-data.autosave-minutes` | `5` | How often everyone online is saved. Players are also saved when they leave and when the server stops |
+| `modules.disabled` | `[]` | Modules to skip at startup |
+
+### Turning a module off
+
+To stop a module loading without deleting it, add its name, as shown in `/sc modules`:
+
+```yaml
+modules:
+  disabled:
+    - Warps
+```
+
+Restart the server. The module's jar and its data stay in the `modules` folder, so you can turn it back on by removing it from the list.
+
 ## messages.yml
+
+The messages are grouped by what they're for, such as **Menus**, **Menu editor** and **Item editor**, with a comment above each group.
 
 Every message ShaCore sends is in `plugins/ShaCore/messages.yml`. Change any of them, then run `/sc reload`.
 

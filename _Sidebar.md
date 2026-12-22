@@ -22,6 +22,7 @@
 - [Writing a Module](Writing-a-Module)
 - [Commands in Code](Commands-in-Code)
 - [Menus in Code](Menus-in-Code)
+- [Events](Events)
 - [Utilities](Utilities)
 
 **Help**

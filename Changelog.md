@@ -4,6 +4,14 @@ What changed in each version of ShaCore and its modules. The newest versions are
 
 ## ShaCore
 
+### 1.2.0
+
+- **messages.yml has comments:** messages are grouped by what they're for, with a note on each group. The message names haven't changed, so your edited messages are kept
+- **New messages appear automatically:** messages added in updates are added to your file, without changing the ones you've edited
+- **config.yml:** set how often player data is saved, and turn modules off without deleting them
+- **For developers:** events for menus opening, closing, clicks and actions, for modules starting and stopping, and for `/sc reload`. See [Events](Events)
+- **For developers:** `useDefaultsFromJar()` adds new settings to existing config files, and `MessageFile` handles module messages and their prefix
+
 ### 1.1.0
 
 - **Menu commands:** give a menu its own command, such as `/shop`, with `command:` and `aliases:` in its file or `/sc menu command <name> <command|none>`. Players no longer need another plugin to open menus
