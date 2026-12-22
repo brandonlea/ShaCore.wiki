@@ -15,6 +15,7 @@ New to it? Follow [Your First Menu](Your-First-Menu) first.
 | Set what an item does | **Shift-right-click** it |
 | Make an item need a permission | **Shift-left-click** it |
 | Save | Close the menu |
+| Let players open it with a command | `/sc menu command <name> <command>` |
 
 > **Important:** Items you place are **moved** out of your inventory, not copied. Build in creative mode, where you can middle-click items to copy them.
 
@@ -116,6 +117,22 @@ For example:
 ```
 
 Colour codes and [placeholders](Economy-and-Placeholders#placeholders) work, so `&8Hi, %player%` shows each player's name.
+
+## Letting players open a menu
+
+`/sc menu open` is only for admins. Give the menu its own command so players can open it:
+
+```
+/sc menu command shop shop
+```
+
+Players can now type `/shop`. Use `none` to remove the command again:
+
+```
+/sc menu command shop none
+```
+
+To make the menu need a permission, or to add aliases such as `/store`, add `permission:` and `aliases:` to the menu's file. See [Menus in YAML](Menus-in-YAML#opening-a-menu-with-a-command). The editor keeps these settings when you save the menu.
 
 ## Anvil menus
 

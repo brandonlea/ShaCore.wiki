@@ -36,7 +36,32 @@ items:
 | `title` | The title at the top. Colour codes and placeholders work |
 | `type` | The menu type, such as `chest` or `hopper`. See [menu types](Menu-Editor#menu-types) |
 | `rows` | For `chest` menus, 1 to 6 |
+| `command` | A command players can use to open the menu, such as `shop` for `/shop`. See [Opening a menu with a command](#opening-a-menu-with-a-command) |
+| `aliases` | Other names for the command, such as `[store, market]` |
+| `permission` | The permission a player needs to open the menu. Leave it out to let everyone open it |
 | `items` | The items. Each one has a name you choose, such as `sword` or `close` |
+
+## Opening a menu with a command
+
+`/sc menu open` is only for admins. To let players open a menu, add a `command` to the top of its file, next to `title`:
+
+```yaml
+title: "&8Shop"
+command: shop
+aliases: [store, market]
+permission: server.shop
+rows: 3
+```
+
+Run `/sc reload`, and players can now type `/shop`, `/store` or `/market`.
+
+- `command` and `aliases` can use lowercase letters, numbers, `-` and `_`, up to 32 characters.
+- With `permission`, players without it get the "You don't have permission" message (`menu-locked` in `messages.yml`). Without it, everyone can open the menu.
+- The permission is also checked when another menu opens this one with `open:`. Admins using `/sc menu open` skip it.
+- If another plugin already has the command, ShaCore warns in the console and the menu opens with `/shacore:shop` instead. Pick another name, or put the other plugin's command first in its own config.
+- Two menus can't use the same command. The second one is skipped, with a warning in the console.
+
+You can also set the command in game with `/sc menu command shop shop`. See [Menu Editor](Menu-Editor#letting-players-open-a-menu).
 
 ## Item settings
 

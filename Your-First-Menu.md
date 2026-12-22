@@ -79,7 +79,21 @@ Click each item to check it works.
 
 ## 7. Let players open it
 
-Players don't have permission to use `/sc menu open` themselves. To open a menu for someone, run this from the console, or from another plugin such as an NPC or a command shortcut plugin:
+Players can't use `/sc menu open` themselves, so give the menu its own command:
+
+```
+/sc menu command main menu
+```
+
+Every player can now open it with `/menu`. To only let some players open it, add a permission to `plugins/ShaCore/menus/main.yml`, then run `/sc reload`:
+
+```yaml
+permission: server.menu
+```
+
+See [Opening a menu with a command](Menus-in-YAML#opening-a-menu-with-a-command) for aliases and more.
+
+You can still open it for a player from the console, or from an NPC plugin:
 
 ```
 sc menu open main <player>
@@ -91,6 +105,7 @@ sc menu open main <player>
 |---|---|
 | Move, add or remove items | `/sc menu edit main` |
 | Change the title | `/sc menu title main &8Server Menu` |
+| Change or remove its command | `/sc menu command main <command\|none>` |
 | Delete it | `/sc menu delete main` |
 | See all your menus | `/sc menu list` |
 

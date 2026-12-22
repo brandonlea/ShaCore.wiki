@@ -35,11 +35,19 @@ That's how the editor works: placing an item **moves** it into the menu. Build m
 
 ### How do players open my menu?
 
-`/sc menu open` is an admin command, so players can't use it themselves. Open menus for players from the console, or from another plugin such as an NPC plugin or a command shortcut plugin:
+Give the menu its own command. Run `/sc menu command <menu> <command>`, such as `/sc menu command shop shop`, or add `command: shop` to the menu's file. Players can then open it with `/shop`.
+
+Add `permission: <permission>` to the file to only let some players open it. See [Opening a menu with a command](Menus-in-YAML#opening-a-menu-with-a-command).
+
+`/sc menu open` is an admin command, but you can still use it from the console, or from an NPC plugin, to open a menu for a player:
 
 ```
 sc menu open <menu> <player>
 ```
+
+### My menu command opens another plugin's menu
+
+Another plugin already uses that command. ShaCore warns in the console, and the menu opens with `/shacore:<command>` instead. Pick a different command with `/sc menu command`.
 
 ### A `command:` action says I don't have permission
 

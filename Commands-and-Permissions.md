@@ -22,6 +22,7 @@
 | `/sc menu create <name> <type> [rows]` | Creates a menu and opens the editor | `shacore.admin.menu.create` |
 | `/sc menu edit <name>` | Opens the editor for a menu | `shacore.admin.menu.edit` |
 | `/sc menu title <name> <title>` | Changes a menu's title | `shacore.admin.menu.edit` |
+| `/sc menu command <name> <command\|none>` | Sets the command players use to open a menu, or removes it | `shacore.admin.menu.edit` |
 | `/sc menu open <name> [player]` | Opens a menu for you or another player | `shacore.admin.menu.open` |
 | `/sc menu delete <name>` | Deletes a menu and its file | `shacore.admin.menu.delete` |
 | `/sc menu list` | Lists every menu | `shacore.admin.menu` |

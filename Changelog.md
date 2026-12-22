@@ -4,6 +4,11 @@ What changed in each version of ShaCore and its modules. The newest versions are
 
 ## ShaCore
 
+### 1.1.0
+
+- **Menu commands:** give a menu its own command, such as `/shop`, with `command:` and `aliases:` in its file or `/sc menu command <name> <command|none>`. Players no longer need another plugin to open menus
+- **Menu permissions:** `permission:` in a menu's file stops players without it from opening the menu
+
 ### 1.0.0
 
 The first release.
