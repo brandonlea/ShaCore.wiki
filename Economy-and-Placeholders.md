@@ -87,6 +87,7 @@ Placeholders are replaced with information about the player who opens the menu. 
 | `%warp_count%` | [Warps](Warps) | How many warps the player can use |
 | `%home_count%` | [Homes](Homes) | How many homes the player has |
 | `%home_limit%` | [Homes](Homes) | How many homes they're allowed |
+| `%kits_available%` | [Kits](Kits) | How many kits the player can claim right now |
 
 ### PlaceholderAPI
 

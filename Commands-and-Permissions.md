@@ -83,5 +83,6 @@ They can now create, edit and open menus and edit items, but can't delete menus 
 Each module has its own commands and permissions:
 - [Warps commands](Warps#commands)
 - [Homes commands](Homes#commands)
+- [Kits commands](Kits#commands)
 
 If another plugin uses the same command name, put the module's name in front. For example, `/warps:warp` or `/homes:home`.

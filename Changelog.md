@@ -51,3 +51,16 @@ The first release.
 - Home limits for each rank
 - A teleport countdown that cancels on moving or taking damage
 - Worlds where homes can't be set
+
+## Kits
+
+### 1.0.0
+
+The first release.
+
+- A kit editor menu: drag items in or copy your inventory, and set everything with buttons
+- A kits menu, and a preview laid out like the player's inventory
+- Cooldowns that last through restarts, and one-time kits
+- Paid kits with a confirm screen
+- Starter kits for new players
+- Permissions for each kit, and console commands when a kit is claimed

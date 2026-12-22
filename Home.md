@@ -26,6 +26,7 @@ Modules add features to ShaCore. Each one is a small jar you drop into `plugins/
 |---|---|
 | [Warps](Warps) | Server warps with a menu, custom icons and permissions |
 | [Homes](Homes) | Player homes with a menu and limits for each rank |
+| [Kits](Kits) | Kits built in a menu, with previews, cooldowns, prices and starter kits |
 
 ## For developers
 

@@ -16,6 +16,7 @@
 **Modules**
 - [Warps](Warps)
 - [Homes](Homes)
+- [Kits](Kits)
 
 **Developers**
 - [Writing a Module](Writing-a-Module)
