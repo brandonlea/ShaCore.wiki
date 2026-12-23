@@ -4,6 +4,17 @@ What changed in each version of ShaCore and its modules. The newest versions are
 
 ## ShaCore
 
+### 1.3.0
+
+- **Regions:** mark out areas with a wand, see their outline in game, and run actions when players walk in or out. Make portals, shop areas and welcome messages without any code. See [Regions](Regions)
+- **Region editor:** `/sc region edit` sets a region's actions, cooldown and outline in a menu
+- **Item requirements:** lock menu items until a player has a rank, level, money, items or any placeholder value, with ticks and crosses in the lore. Press **Q** on an item in the menu editor. See [requirements](Menus-in-YAML#requirements)
+- **Menu requirements:** stop a menu opening until requirements pass, with `/sc menu require`
+- **New actions:** `title:`, `actionbar:`, `sound:`, `give-item:`, `sell:` and `console:`, in menus and regions
+- **Confirm menus** are filled with black glass
+- **Cleaner console:** a coloured startup summary, a clear warning when a module fails, and help when another plugin such as EssentialsX takes a command
+- **For developers:** `ShaCore.get()`, `getRegions()`, region events, and `registerRequirement()` in modules
+
 ### 1.2.0
 
 - **messages.yml has comments:** messages are grouped by what they're for, with a note on each group. The message names haven't changed, so your edited messages are kept

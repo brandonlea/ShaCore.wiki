@@ -8,6 +8,7 @@
 **Using ShaCore**
 - [Menu Editor](Menu-Editor)
 - [Menus in YAML](Menus-in-YAML)
+- [Regions](Regions)
 - [Item Editor](Item-Editor)
 - [Economy and Placeholders](Economy-and-Placeholders)
 - [Configs and Messages](Configs-and-Messages)

@@ -39,6 +39,7 @@ items:
 | `command` | A command players can use to open the menu, such as `shop` for `/shop`. See [Opening a menu with a command](#opening-a-menu-with-a-command) |
 | `aliases` | Other names for the command, such as `[store, market]` |
 | `permission` | The permission a player needs to open the menu. Leave it out to let everyone open it |
+| `requirements` | What players need to open the menu. See [requirements](#to-open-a-whole-menu) |
 | `items` | The items. Each one has a name you choose, such as `sword` or `close` |
 
 ## Opening a menu with a command
@@ -74,6 +75,8 @@ You can also set the command in game with `/sc menu command shop shop`. See [Men
 | `actions` | What happens when it's clicked |
 | `permission` | A permission needed to use it |
 | `locked` | The item shown to players without the permission |
+| `requirements` | What the player needs before the actions run. See [requirements](#requirements) |
+| `deny` | Actions to run when a requirement fails |
 | `hide-locked` | `true` hides the item from players without the permission |
 | `cooldown` | Seconds before the same player can click it again |
 
@@ -102,9 +105,17 @@ The middle of a 3-row menu is slot `13`.
 | `command:<command>` | Runs a command as the player |
 | `open:<menu>` | Opens another menu |
 | `message:<text>` | Sends the player a message |
+| `title:<title>` or `title:<title> \| <subtitle>` | Shows a big title in the middle of the screen |
+| `actionbar:<text>` | Shows text above the hotbar |
+| `sound:<sound> [volume] [pitch]` | Plays a sound to the player, such as `sound:entity.player.levelup` |
+| `give-item:<material> [amount]` | Gives plain items, such as `give-item:DIAMOND 2`. What doesn't fit is dropped at their feet |
+| `sell:<material> <price each> [most]` | Buys the items the player is carrying, such as `sell:COAL 2`. Renamed and enchanted items are left alone (needs Vault) |
+| `console:<command>` | Runs a command from the console. Use `%player%` for the player's name |
 | `give-money:<amount>` | Gives the player money (needs Vault) |
 | `take-money:<amount>` | Takes money without checking they have enough (needs Vault) |
 | `confirm` or `confirm:<title>` | Opens an "Are you sure?" menu. The actions after it only run if they click Confirm |
+
+> `command:` runs as the player, so they need permission for it. **`console:` doesn't check permissions**, so put requirements before it, and never use an anvil menu's `{input}` in it.
 
 Actions run from top to bottom:
 
@@ -180,21 +191,87 @@ To hide the item completely from players without the permission, add:
 
 ## Requirements
 
-Requirements go in the action list. If one fails, the player gets a message and **the actions after it don't run**.
+Lock an item until the player has a rank, a level, money or items. **All** of its `requirements` must pass before its actions run:
+
+```yaml
+  mine-b:
+    slot: 12
+    material: IRON_PICKAXE
+    name: "&fMine B"
+    lore:
+      - "&7You need:"
+      - "{requirements}"
+    requirements:
+      - "has-permission:rank.miner | Miner rank"
+      - "check:%mine_level% >= 10 | Mine level 10"
+      - "pay:500"
+    deny:
+      - "message:&cMine B is still locked."
+    actions:
+      - "command:warp mine-b"
+```
 
 | Requirement | Passes if |
 |---|---|
 | `has-permission:<permission>` | The player has the permission |
-| `has-money:<amount>` | The player has at least that much money |
-| `pay:<amount>` | The player can afford it. The money is taken straight away |
+| `has-money:<amount>` | They have at least that much money |
+| `pay:<amount>` | They can afford it. The money is taken |
+| `has-level:<level>` | They have at least that many XP levels |
+| `has-item:<material> [amount]` | They're carrying the items, such as `has-item:DIAMOND 2` |
+| `take-item:<material> [amount]` | They're carrying the items. The items are taken |
+| `check:<value> >= <value>` | The comparison is true. You can use `>=`, `<=`, `>`, `<`, `=` and `!=`, and any placeholder |
 
-Put requirements **before** the actions they protect:
+- **Labels:** the text after ` | ` is what players see instead of the requirement itself.
+- **`{requirements}`** on its own lore line shows each requirement with a tick or a cross.
+- **`deny`** runs when a requirement fails. Without it, the player is told the first thing they're missing.
+- **`locked`** items also show while something is missing, as in [permissions](#permissions).
+- Money and items are only taken once everything passes.
+- Only plain items count, not renamed or enchanted ones.
+- `%mine_level%` is only an example. It needs a plugin that provides that placeholder.
+
+In the [Menu Editor](Menu-Editor), press **Q** on an item to set its requirements, and **Ctrl+Q** to set `deny`.
+
+### In an action list
+
+Requirements also work between actions, without labels. If one fails, **the actions after it don't run**:
 
 ```yaml
     actions:
-      - "has-permission:vip.fly"
-      - "command:fly"
+      - "confirm:&8Buy for $100?"
+      - "pay:100"
+      - "give-item:DIAMOND_SWORD"
 ```
+
+> **Using `confirm`?** Put `pay` after it, as above. A `pay` in `requirements` is taken before the player confirms. Use `has-money` in `requirements` instead.
+
+### To open a whole menu
+
+Put `requirements` at the top of the file, next to `title`, or use `/sc menu require <menu> <requirements>`. The menu stays shut until they pass. `/sc menu open` skips them, so test with the menu's own command.
+
+### Adding your own
+
+A module can add a requirement with `registerRequirement`. Implement `MenuRequirement` so ticks, crosses and locked items work too:
+
+```java
+registerRequirement("mine-level", new MenuRequirement() {
+    @Override
+    public boolean check(Player player, String value) {
+        return mines.getLevel(player) >= Integer.parseInt(value);
+    }
+
+    @Override
+    public String describe(Player player, String value) {
+        return "Mine level " + value;
+    }
+
+    @Override
+    public void deny(Player player, String value) {
+        player.sendMessage("You need mine level " + value + ".");
+    }
+});
+```
+
+Server owners can then use `mine-level:10`.
 
 ## Confirm screens
 
@@ -211,7 +288,7 @@ Put `confirm` before anything that shouldn't happen by accident:
       - "message:&aYour plot was reset."
 ```
 
-The player sees a menu with Confirm and Cancel. Everything after `confirm` only runs if they click Confirm. Clicking Cancel or closing the menu stops it.
+The player sees a menu with Confirm and Cancel. Everything after `confirm` only runs if they click Confirm. Empty slots are filled with black glass. Clicking Cancel or closing the menu stops it.
 
 ## Cooldowns
 
@@ -261,7 +338,7 @@ items:
     actions:
       - "confirm:&8Buy for $100?"
       - "pay:100"
-      - "command:shop give sword"
+      - "give-item:DIAMOND_SWORD"
       - "message:&aBought a diamond sword!"
   elytra:
     slot: 15
@@ -273,7 +350,7 @@ items:
     actions:
       - "confirm:&8Buy for $5,000?"
       - "pay:5000"
-      - "command:shop give elytra"
+      - "give-item:ELYTRA"
   close:
     slot: 22
     material: BARRIER
@@ -281,5 +358,3 @@ items:
     actions:
       - "close"
 ```
-
-`shop give` here stands for whatever command your server uses to give the item, which the player must be allowed to run.

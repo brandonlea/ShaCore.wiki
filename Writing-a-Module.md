@@ -137,6 +137,8 @@ Anything you register through these methods is removed when the module stops or 
 | `getPlayerData(player)` | Your module's part of a player's file. See [Player Data](Player-Data) |
 | `getPlayerDataManager()` | Loading data for offline players |
 | `getEconomy()` | Vault money. See [economy](#6-economy) |
+| `getRegions()` | [Regions](Regions#for-developers) (ShaCore 1.3.0) |
+| `registerRequirement(name, requirement)` | Adds your own [menu requirement](Menus-in-YAML#adding-your-own) (ShaCore 1.3.0) |
 
 ## 4. Configs
 
@@ -280,7 +282,7 @@ Then use this dependency instead of the JitPack one:
 <dependency>
     <groupId>dev.sha256</groupId>
     <artifactId>shacore</artifactId>
-    <version>1.2.0</version>
+    <version>1.3.0</version>
     <scope>provided</scope>
 </dependency>
 ```

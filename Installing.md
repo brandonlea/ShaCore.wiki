@@ -10,7 +10,7 @@ Not sure which Java you have? Look at the first lines of your server console whe
 
 ## 2. Install ShaCore
 
-1. Download `shacore-1.2.0.jar` from the [releases page](https://github.com/brandonlea/ShaCore/releases/latest).
+1. Download `shacore-1.3.0.jar` from the [releases page](https://github.com/brandonlea/ShaCore/releases/latest).
 2. Stop your server.
 3. Put the jar in your server's `plugins` folder.
 4. Start the server.

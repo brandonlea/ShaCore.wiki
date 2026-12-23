@@ -2,12 +2,15 @@
 
 ## config.yml
 
-ShaCore's settings are in `plugins/ShaCore/config.yml`. Changes need a server restart.
+ShaCore's settings are in `plugins/ShaCore/config.yml`. The `regions` settings change on `/sc reload`. The others need a server restart.
 
 | Setting | Default | What it does |
 |---|---|---|
 | `player-data.autosave-minutes` | `5` | How often everyone online is saved. Players are also saved when they leave and when the server stops |
 | `modules.disabled` | `[]` | Modules to skip at startup |
+| `regions.show-on-enter` | `true` | Shows a [region's](Regions) outline to players who walk into it |
+| `regions.show-seconds` | `10` | How long that outline stays |
+| `regions.color` | `#55ff55` | The outline's colour, unless a region has its own |
 
 ### Turning a module off
 

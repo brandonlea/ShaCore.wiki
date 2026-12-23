@@ -23,11 +23,28 @@
 | `/sc menu edit <name>` | Opens the editor for a menu | `shacore.admin.menu.edit` |
 | `/sc menu title <name> <title>` | Changes a menu's title | `shacore.admin.menu.edit` |
 | `/sc menu command <name> <command\|none>` | Sets the command players use to open a menu, or removes it | `shacore.admin.menu.edit` |
+| `/sc menu require <name> [requirements\|none]` | Sets what players need to open a menu, or shows it | `shacore.admin.menu.edit` |
 | `/sc menu open <name> [player]` | Opens a menu for you or another player | `shacore.admin.menu.open` |
 | `/sc menu delete <name>` | Deletes a menu and its file | `shacore.admin.menu.delete` |
 | `/sc menu list` | Lists every menu | `shacore.admin.menu` |
 
 The menu types for `create` are listed on the [Menu Editor](Menu-Editor#menu-types) page.
+
+## Region commands
+
+See [Regions](Regions) for how to use them.
+
+| Command | What it does | Permission |
+|---|---|---|
+| `/sc region wand` | Gives the wand for choosing two corners | `shacore.admin.region` |
+| `/sc region create <name> [selected\|full]` | Saves your selection. `full` covers every height | `shacore.admin.region.create` |
+| `/sc region edit [name]` | Opens the region editor, or a list of every region | `shacore.admin.region.edit` |
+| `/sc region enter <name> [actions\|none]` | Sets what happens when players walk in, or shows it | `shacore.admin.region.actions` |
+| `/sc region leave <name> [actions\|none]` | The same for when they walk out | `shacore.admin.region.actions` |
+| `/sc region show [name] [seconds]` | Shows a region's outline, or the one you're in | `shacore.admin.region` |
+| `/sc region hide` | Hides the outlines you can see | `shacore.admin.region` |
+| `/sc region delete <name>` | Deletes a region | `shacore.admin.region.delete` |
+| `/sc region list` | Lists every region | `shacore.admin.region` |
 
 ## Item commands
 
@@ -85,4 +102,4 @@ Each module has its own commands and permissions:
 - [Homes commands](Homes#commands)
 - [Kits commands](Kits#commands)
 
-If another plugin uses the same command name, put the module's name in front. For example, `/warps:warp` or `/homes:home`.
+If another plugin uses the same command name, put the module's name in front. For example, `/warps:warp` or `/homes:home`. ShaCore warns in the console at startup when this happens, and tells you how to fix it with EssentialsX.

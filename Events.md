@@ -13,6 +13,8 @@ Listen to them like any other Bukkit event: put an `@EventHandler` method in a `
 | `MenuClickEvent` | When a player clicks an item they can use, in a menu from a file | Stops that item's actions |
 | `MenuActionEvent` | Before each action or requirement runs, such as `command:` or `pay:` | Skips it and every action after it |
 | `MenusLoadEvent` | After menus load, at startup and on `/sc reload` | |
+| `RegionEnterEvent` | When a player goes into a [region](Regions) (ShaCore 1.3.0) | |
+| `RegionLeaveEvent` | When a player goes out of a region, or quits inside it (ShaCore 1.3.0) | |
 | `ModuleEnableEvent` | After a module starts | |
 | `ModuleDisableEvent` | Before a module stops | |
 | `ShaCoreReloadEvent` | After `/sc reload` | |
@@ -22,6 +24,7 @@ All of them fire **on the main thread**, so you can use the Bukkit API in your l
 | Package | Events |
 |---|---|
 | `dev.sha256.shaCore.menu.event` | `MenuOpenEvent`, `MenuCloseEvent`, `MenuClickEvent`, `MenuActionEvent`, `MenusLoadEvent` |
+| `dev.sha256.shaCore.region.event` | `RegionEnterEvent`, `RegionLeaveEvent` |
 | `dev.sha256.shaCore.module.event` | `ModuleEnableEvent`, `ModuleDisableEvent` |
 | `dev.sha256.shaCore.core.event` | `ShaCoreReloadEvent` |
 | `dev.sha256.shaCore.player.event` | `PlayerFirstJoinEvent`. See [Player Data](Player-Data#first-join) |

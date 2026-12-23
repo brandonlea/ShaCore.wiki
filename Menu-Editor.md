@@ -14,6 +14,8 @@ New to it? Follow [Your First Menu](Your-First-Menu) first.
 | Remove an item | Drag it back out |
 | Set what an item does | **Shift-right-click** it |
 | Make an item need a permission | **Shift-left-click** it |
+| Make an item need money, a level, items or a rank | Press **Q** on it. See [requirements](Menus-in-YAML#requirements) |
+| Choose what happens when they don't have it | Press **Ctrl+Q** on it |
 | Save | Close the menu |
 | Let players open it with a command | `/sc menu command <name> <command>` |
 
