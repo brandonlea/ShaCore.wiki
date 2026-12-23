@@ -282,7 +282,7 @@ Then use this dependency instead of the JitPack one:
 <dependency>
     <groupId>dev.sha256</groupId>
     <artifactId>shacore</artifactId>
-    <version>1.3.0</version>
+    <version>1.3.1</version>
     <scope>provided</scope>
 </dependency>
 ```
