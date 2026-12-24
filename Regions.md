@@ -12,6 +12,13 @@ A region is an area of your world that can make things happen: open a shop, tele
 
 Your selection includes the height, so pick one corner low and one high. To cover every height, use `/sc region create market full`.
 
+## Move or resize a region
+
+1. Select two new corners with the wand.
+2. Run `/sc region redefine market`, or `/sc region redefine market full` to cover every height.
+
+Its actions, cooldown and colour stay the same. This needs ShaCore 1.3.2.
+
 ## Make something happen
 
 Run `/sc region edit market` and click **When players enter**, or use a command:
@@ -55,6 +62,7 @@ Then set the cooldown to `1d` in `/sc region edit reward`.
 |---|---|
 | When players enter, When players leave | Sets the actions |
 | Cooldown | How long before the actions can run again for the same player, such as `30s`, `5m` or `1d` |
+| Redefine area | Moves the region to your wand selection. Right-click to also cover every height |
 | Outline colour | Gives the region its own colour |
 | Show outline on enter | Turns the outline on or off for players walking in |
 | Show me the outline | Shows it to you for 30 seconds |

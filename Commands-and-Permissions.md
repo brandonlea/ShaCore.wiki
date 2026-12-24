@@ -38,6 +38,7 @@ See [Regions](Regions) for how to use them.
 |---|---|---|
 | `/sc region wand` | Gives the wand for choosing two corners | `shacore.admin.region` |
 | `/sc region create <name> [selected\|full]` | Saves your selection. `full` covers every height | `shacore.admin.region.create` |
+| `/sc region redefine <name> [selected\|full]` | Moves or resizes a region to your selection, keeping its settings | `shacore.admin.region.redefine` |
 | `/sc region edit [name]` | Opens the region editor, or a list of every region | `shacore.admin.region.edit` |
 | `/sc region enter <name> [actions\|none]` | Sets what happens when players walk in, or shows it | `shacore.admin.region.actions` |
 | `/sc region leave <name> [actions\|none]` | The same for when they walk out | `shacore.admin.region.actions` |

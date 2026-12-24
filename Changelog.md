@@ -4,6 +4,10 @@ What changed in each version of ShaCore and its modules. The newest versions are
 
 ## ShaCore
 
+### 1.3.2
+
+- **Redefine regions:** move or resize a region with `/sc region redefine <name>` or the new button in the region editor. Its actions, cooldown and colour are kept. See [Regions](Regions#move-or-resize-a-region)
+
 ### 1.3.1
 
 - **Fixed the enchantment list on Paper:** the item editor's Enchantments button caused an error, as did opening the editor with an enchanted item
