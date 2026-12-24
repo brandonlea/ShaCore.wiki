@@ -314,6 +314,8 @@ Titles, names, lore and actions can show information about the player, such as `
 title: "&8Welcome, %player%"
 ```
 
+To show the item that was clicked, such as "You bought Diamond Sword for $100", use [`%item_name%` and `%item_price%`](Economy-and-Placeholders#the-clicked-item) in its actions.
+
 ## Full example
 
 A small shop with a balance display, a confirm screen and a VIP-only item:

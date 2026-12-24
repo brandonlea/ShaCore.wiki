@@ -80,6 +80,26 @@ Placeholders are replaced with information about the player who opens the menu. 
 | `%last_join%` | When they last joined |
 | `%balance%` | Their money, formatted by your economy plugin. Needs Vault |
 
+### The clicked item
+
+Use these in a menu item's actions, so you can copy the same message onto every item. They need ShaCore 1.3.2.
+
+| Placeholder | Shows |
+|---|---|
+| `%item_name%` | The item's name, or its type (such as `Diamond Sword`) if it has no custom name |
+| `%item_amount%` | How many are in the stack |
+| `%item_price%` | What the item's `pay:` costs, such as `$100`. Several are added together |
+
+```yaml
+    actions:
+      - "confirm:&8Buy %item_name%&8?"
+      - "pay:100"
+      - "give-item:DIAMOND_SWORD"
+      - "message:&aYou bought %item_name% &afor %item_price%!"
+```
+
+They work in the item's actions and `deny`, but not in names, lore, regions or anvil menus. The name keeps its own colours, so add a colour code after it.
+
 ### From modules
 
 | Placeholder | Module | Shows |

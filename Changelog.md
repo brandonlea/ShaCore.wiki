@@ -6,6 +6,7 @@ What changed in each version of ShaCore and its modules. The newest versions are
 
 ### 1.3.2
 
+- **Item placeholders:** use `%item_name%`, `%item_amount%` and `%item_price%` in a menu item's actions to show what was clicked and what it cost. See [Placeholders](Economy-and-Placeholders#the-clicked-item)
 - **Redefine regions:** move or resize a region with `/sc region redefine <name>` or the new button in the region editor. Its actions, cooldown and colour are kept. See [Regions](Regions#move-or-resize-a-region)
 
 ### 1.3.1
